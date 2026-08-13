@@ -1,0 +1,32 @@
+﻿services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: slsa-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: slsa_user
+      POSTGRES_PASSWORD: slsa_password
+      POSTGRES_DB: slsa_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - slsa_pg_data:/var/lib/postgresql/data
+      - ./infra/postgres:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U slsa_user -d slsa_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  ollama:
+    image: ollama/ollama:latest
+    container_name: slsa-ollama
+    restart: unless-stopped
+    ports:
+      - "11434:11434"
+    volumes:
+      - slsa_ollama_data:/root/.ollama
+
+volumes:
+  slsa_pg_data:
+  slsa_ollama_data:

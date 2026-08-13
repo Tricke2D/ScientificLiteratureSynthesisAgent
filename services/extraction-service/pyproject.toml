@@ -1,0 +1,21 @@
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.poetry]
+name = "extraction-service"
+version = "0.1.0"
+description = "LLM-based structured extraction service"
+authors = ["Your Name <email@example.com>"]
+
+[tool.poetry.dependencies]
+python = "^3.11"
+requests = "^2.31.0"
+sqlalchemy = "^2.0.0"
+psycopg = {extras = ["binary"], version = "^3.0.0"}
+python-dotenv = "^1.0.0"
+pymupdf = "^1.28.2"
+pdfplumber = "^0.11.10"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^8.0.0"

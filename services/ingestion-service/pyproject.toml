@@ -1,0 +1,22 @@
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.poetry]
+name = "ingestion-service"
+version = "0.1.0"
+description = "PDF ingestion service for scientific papers"
+authors = ["Your Name <email@example.com>"]
+
+[tool.poetry.dependencies]
+python = "^3.11"
+pymupdf = "^1.23.0"
+pdfplumber = "^0.10.0"
+sqlalchemy = "^2.0.0"
+psycopg = {extras = ["binary"], version = "^3.0.0"}
+python-dotenv = "^1.0.0"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^8.0.0"
+ruff = "^0.1.0"
+black = "^24.0.0"

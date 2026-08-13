@@ -1,0 +1,15 @@
+﻿[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.poetry]
+name = "shared-database"
+version = "0.1.0"
+description = "Shared database models and connection"
+authors = ["Your Name <email@example.com>"]
+
+[tool.poetry.dependencies]
+python = "^3.11"
+sqlalchemy = "^2.0.0"
+psycopg = {extras = ["binary"], version = "^3.0.0"}
+python-dotenv = "^1.0.0"
